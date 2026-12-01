@@ -46,6 +46,7 @@ export default defineConfig({
           ],
         },
         { label: 'Release notes', items: ['release-notes'] },
+        { label: 'Code on GitHub', link: 'https://github.com/archjayas/kairos' },
       ],
     }),
   ],
