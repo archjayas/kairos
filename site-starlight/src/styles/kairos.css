@@ -1,0 +1,37 @@
+/* Kairos brand colors (indigo, matching the logo). Starlight reads these variables. */
+:root {
+  --sl-color-accent-low: #2e2a6e;
+  --sl-color-accent: #4f46e5;
+  --sl-color-accent-high: #c7d2fe;
+}
+:root[data-theme='light'] { --sl-color-accent: #4338ca; }
+
+/* Quick-access bar */
+.kairos-quick { display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0.35rem 1.1rem; padding: 0.5rem 1rem; font-size: 0.85rem; }
+.kairos-quick__label { font-weight: 700; opacity: 0.8; }
+.kairos-quick a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Badges */
+.kairos-badges-intro { margin: 0.5rem 0 0.75rem; }
+.kairos-badge-row { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.kairos-badge { position: relative; display: flex; flex-direction: column; align-items: center;
+  width: 6.5rem; padding: 0.4rem 0.2rem; border-radius: 0.75rem; cursor: help; outline: none; }
+.kairos-badge img { width: 4.5rem; height: 4.5rem; }
+.kairos-badge:hover, .kairos-badge:focus-visible { transform: translateY(-3px); }
+.kairos-badge:focus-visible { box-shadow: 0 0 0 2px var(--sl-color-accent); }
+.kairos-badge-name { margin-top: 0.35rem; font-size: 0.72rem; font-weight: 700; text-align: center; }
+.kairos-tip { position: absolute; bottom: calc(100% + 0.5rem); left: 50%; z-index: 10; width: 15rem;
+  padding: 0.6rem 0.75rem; border-radius: 0.5rem; background: var(--sl-color-gray-1); color: var(--sl-color-white);
+  font-size: 0.75rem; line-height: 1.45; text-align: left; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none; }
+.kairos-tip > * { display: block; }
+.kairos-tip-how { margin-top: 0.35rem; opacity: 0.85; }
+.kairos-badge:hover .kairos-tip, .kairos-badge:focus-visible .kairos-tip {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* Audience labels on the home page */
+.kairos-audience { display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.6rem; border-radius: 1rem;
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #fff; background: #2e7d32; }
+.kairos-audience--advanced { background: #6a1b9a; }
