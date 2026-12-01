@@ -202,7 +202,7 @@ arithmetic and UTC offsets. So the work is split:
 | [`evals/dashboard.py`](https://github.com/archjayas/kairos/blob/main/evals/dashboard.py) | Turns results into a dashboard page: charts, tokens, trends | No |
 | [`evals/recordings/sample_run.json`](https://github.com/archjayas/kairos/blob/main/evals/recordings/sample_run.json) | A saved Claude and Gemini run, to replay for free | No |
 | [`progress.py`](https://github.com/archjayas/kairos/blob/main/progress.py), [`kairos_progress.py`](https://github.com/archjayas/kairos/blob/main/kairos_progress.py) | Track your milestones and award badges, locally | No |
-| `site-starlight/` | This website: its menu, home page, and every page | No |
+| `mkdocs.yml`, `mkdocs_hooks.py`, `site-starlight/` | The two website builds: the MkDocs site and the Starlight site | No |
 
 Most of the code isn't tied to any provider. The two agent files are the only parts that
 change between Claude and Gemini, and they're about 120 to 150 lines each, including

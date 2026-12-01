@@ -1,67 +1,39 @@
 # Publish the site
 
-The Kairos website, with its home page of cards, search, and dark mode, is built from
-the Markdown files in `docs/` with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
-The result is a folder of plain HTML that you can host anywhere.
+Kairos has two documentation sites, and both are published together:
 
-## 1. Install the site tools
+| Site | Address | Built from |
+|---|---|---|
+| MkDocs (this site) | https://archjayas.github.io/kairos/ | `docs/` and `mkdocs.yml` |
+| Starlight | https://archjayas.github.io/kairos/starlight/ | `site-starlight/` |
 
-These are separate from the agent's packages. With your virtual environment active:
+The [Starlight site](build-the-starlight-site.md) is the same content built with Astro and
+Starlight, plus a guide to how it's made.
+
+## How publishing works
+
+Publishing is automatic. When a change is merged into `main`, the workflow
+`.github/workflows/deploy-sites.yml`:
+
+1. checks that the Starlight pages match `docs/` (see [Build the Starlight site](build-the-starlight-site.md)),
+2. builds this MkDocs site with `mkdocs build --strict`,
+3. builds the Starlight site at its `/kairos/starlight/` address,
+4. combines both into one folder and publishes it to the `gh-pages` branch.
+
+You don't need to run anything yourself. To build the same output locally, without
+publishing, run `bash scripts/publish_sites.sh`.
+
+**Don't run `mkdocs gh-deploy`.** It replaces the whole `gh-pages` branch with the MkDocs
+site alone, which would remove the Starlight site until the next workflow run.
+
+## Preview this site locally
 
 ```bash
 pip install -r requirements-docs.txt
-```
-
-## 2. Set your repo URL
-
-In `mkdocs.yml`, change `repo_url` to your repository:
-
-```yaml
-repo_url: https://github.com/your-username/kairos
-```
-
-Every link to a code file on the site is built from this one line.
-(The docs link to code with relative paths like `../claude_agent.py`, which work on
-GitHub. `mkdocs_hooks.py` turns them into GitHub links when the site is built.)
-
-## 3. Preview it locally
-
-```bash
 mkdocs serve
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The page reloads as you edit any
-file in `docs/`.
-
-## 4. Publish
-
-### GitHub Pages (one command)
-
-```bash
-mkdocs gh-deploy
-```
-
-This builds the site and pushes it to a `gh-pages` branch. In your repository on
-GitHub, go to **Settings → Pages** and set the source to the `gh-pages` branch. The
-site appears at `https://your-username.github.io/kairos/`.
-
-### Any other host
-
-```bash
-mkdocs build --strict
-```
-
-This writes the whole site to a `site/` folder. Upload that folder to any static
-host, such as Netlify, Vercel, Cloudflare Pages, or a plain web server. On hosts that
-build for you, use:
-
-| Setting | Value |
-|---|---|
-| Build command | `pip install -r requirements-docs.txt && mkdocs build --strict` |
-| Output folder | `site` |
-
-`--strict` stops the build on any broken link or missing page, so a broken site never
-gets published. `site/` is git-ignored; it's rebuilt every time.
+Then open http://127.0.0.1:8000.
 
 ## How the site is organized
 
@@ -72,29 +44,25 @@ gets published. `site/` is git-ignored; it's rebuilt every time.
 | **Breadcrumbs** above each title | Built automatically from `nav:` (for example *Home › Extend*) |
 | **The quick-access bar** on every page | The links in `overrides/main.html`. Edit that list to change them |
 | **The home page** | `docs/index.md`: the banner and the grouped cards |
-| **Badges on the home page** | `mkdocs_hooks.py` fills in the `<!-- KAIROS_BADGES -->` marker. With `mkdocs serve`, it shows your own badges; with `mkdocs build` or `gh-deploy`, all five as a preview, so personal progress is never published |
+| **Badges on the home page** | `mkdocs_hooks.py` fills in the `<!-- KAIROS_BADGES -->` marker. With `mkdocs serve`, it shows your own badges; in the published site, all five as a preview, so personal progress is never published |
 
 ## Add a page
 
 1. Create the Markdown file in `docs/` (or `docs/how-to/`).
 2. Add it under the right tab in `nav:` in `mkdocs.yml`, so it appears in the menu.
-3. To show it on the home page, add a link to the right card in `docs/index.md`. The
-   cards are grouped by audience: *Start here* (beginner), *Go further* (advanced),
-   and *Help and updates*. Keep each card to a handful of links; if one grows past
-   five or six, it's probably two cards.
-4. Add a line to [Release notes](../release-notes.md).
-
-Card icons come from the [Material Design icon set](https://pictogrammers.com/library/mdi/).
-Use the icon's name as `:material-icon-name:`.
+3. To show it on the home page, add a link to the right card in `docs/index.md`.
+4. If it should appear in the Starlight site too, it's picked up automatically by the
+   sync script. Run `python3 site-starlight/scripts/sync_from_docs.py` and commit the result.
+5. Add a line to the [release notes](../release-notes.md).
 
 ## A note on the site tool's future
 
 Material for MkDocs reaches end of life on May 5, 2027, and prints a notice saying so
-when you build. Its maintained successor, [Zensical](https://zensical.org), is from the
-same team and reads the same `mkdocs.yml`, so the site can move over without
-rewriting any pages. To hide the notice, set `NO_MKDOCS_2_WARNING=1`.
+when you build. Its maintained successor, [Zensical](https://zensical.org), reads the same
+`mkdocs.yml`, so the MkDocs site can move over without rewriting any pages. To hide the
+notice, set `NO_MKDOCS_2_WARNING=1`.
 
 ## Related
 
+- [Build the Starlight site](build-the-starlight-site.md)
 - [Release notes](../release-notes.md)
-- [Overview](../overview.md)

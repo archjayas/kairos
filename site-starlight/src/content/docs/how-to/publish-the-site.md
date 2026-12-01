@@ -1,59 +1,56 @@
 ---
 title: Publish the site
-description: Preview, build, and publish the Kairos documentation site.
+description: How this Starlight site is published next to the MkDocs site, and how to build it locally.
 ---
 
-The Kairos website is built with [Astro](https://astro.build) and
-[Starlight](https://starlight.astro.build). Its source is the `site-starlight/` folder,
-and the pages are in `site-starlight/src/content/docs/`.
+This Starlight site is published at `/kairos/starlight/`, next to the MkDocs site at
+`/kairos/`. Both are built and published together by a GitHub Actions workflow whenever
+`main` changes.
 
-## 1. Install
+## How publishing works
 
-You need Node.js (a current LTS version). From the `site-starlight` folder:
+The workflow `.github/workflows/deploy-sites.yml` runs these steps:
 
-```bash
-npm install
-```
+1. Checks that the pages in this site still match the MkDocs `docs/` folder.
+2. Builds the MkDocs site with `mkdocs build --strict`.
+3. Builds this site with `npm run build`, using the base address `/kairos/starlight`.
+4. Combines both into one folder, and publishes it to the `gh-pages` branch.
 
-The exact versions are pinned in `package.json`, so everyone builds the same site.
+You don't need to publish manually. Merging into `main` is enough.
 
-## 2. Preview
+## Build it locally
 
-```bash
-npm run dev
-```
-
-Open [http://localhost:4321/kairos/](http://localhost:4321/kairos/). The page reloads as you
-edit.
-
-## 3. Build and check
+From the `site-starlight` folder:
 
 ```bash
-npm run build
-npm run check-links
+npm install          # once
+npm run build        # writes dist/
+npm run check-links  # checks every internal link and #section
 ```
 
-The build writes the finished site to `dist/`. The link check fails if any internal link or
-`#section` anchor points nowhere, so a broken link never goes unnoticed.
+To build both sites exactly as the workflow does, run `bash scripts/publish_sites.sh` from
+the repository root. It writes the result to `_site-preview/` without publishing anything.
 
-## 4. Publish
+## Keep the pages in step
 
-Upload the `dist/` folder to any static host, such as Netlify, Vercel, or Cloudflare Pages.
-The site is served from `/kairos/`, which matches the address in `astro.config.mjs`. If you
-host it at a different address, change `site` and `base` there.
+Most pages here are generated from the MkDocs `docs/` folder, so edit them there. After a
+change, run the sync script from the repository root:
 
-Publishing to GitHub Pages automatically (with a GitHub Actions workflow) isn't set up yet.
-It needs a workflow file and a decision about which branch Pages serves from.
+```bash
+python3 site-starlight/scripts/sync_from_docs.py
+```
 
-## Add a page
+The workflow runs the same script in check mode and fails if the pages are out of step.
 
-1. Create a Markdown file in `src/content/docs/`, starting with a `title` and a `description`
-   in its frontmatter.
-2. Add it to the `sidebar` list in `astro.config.mjs`, so it appears in the menu.
-3. To show it on the home page, add a link to the matching card in `src/content/docs/index.mdx`.
+Three pages exist only in this site: the home page, the progress page, and the guide to
+Astro. The sync script leaves them alone.
 
-## Keeping the docs in step
+## Host it somewhere else
 
-The pages in `src/content/docs/` are a copy of the Markdown in the repository's `docs/`
-folder, converted for Starlight. Until the older MkDocs site is retired, a change to a page
-needs making in both places.
+This site is built for `/kairos/starlight/`. To host it at another address, change `site`
+and `base` in `astro.config.mjs`, then build again.
+
+## Related
+
+- [Build with Astro and Starlight](../build-with-astro/)
+- [The MkDocs version of this page](https://archjayas.github.io/kairos/how-to/publish-the-site/)

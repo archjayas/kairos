@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urldefrag, urljoin, urlparse
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
-BASE = "/kairos/"
+BASE = "/kairos/starlight/"
 
 class Page(HTMLParser):
     def __init__(self):
@@ -21,7 +21,7 @@ class Page(HTMLParser):
         if tag == "img" and a.get("src"): self.links.append(a["src"])
 
 def target_file(path):
-    p = DIST / path.lstrip("/").removeprefix(BASE.strip("/") + "/").lstrip("/")
+    p = DIST / path[len(BASE):].lstrip("/")
     if p.is_dir() or path.endswith("/"):
         p = p / "index.html"
     return p if p.exists() else None
@@ -29,7 +29,7 @@ def target_file(path):
 pages = {}
 for html in DIST.rglob("*.html"):
     parser = Page(); parser.feed(html.read_text(encoding="utf-8"))
-    rel = "/" + html.relative_to(DIST).as_posix().removesuffix("index.html")
+    rel = BASE + html.relative_to(DIST).as_posix().removesuffix("index.html")
     pages[rel] = parser
 
 problems = []

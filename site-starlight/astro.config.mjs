@@ -1,11 +1,12 @@
 // Kairos documentation site (Astro + Starlight).
 // Preview: npm run dev    Build: npm run build    Check links: npm run check-links
+// Published under /kairos/starlight/ on the same GitHub Pages site as the MkDocs site.
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://archjayas.github.io',
-  base: '/kairos',
+  base: '/kairos/starlight',
   integrations: [
     starlight({
       title: 'Kairos',

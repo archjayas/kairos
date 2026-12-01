@@ -31,3 +31,6 @@ client_secret*.json
 site-starlight/node_modules/
 site-starlight/dist/
 site-starlight/.astro/
+
+# Combined site preview (scripts/publish_sites.sh)
+_site-preview/

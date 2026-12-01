@@ -16,7 +16,7 @@ If you've used a static site generator before, such as MkDocs, most ideas carry 
 ```bash
 cd site-starlight
 npm install      # once: downloads the pinned packages
-npm run dev      # preview at http://localhost:4321/kairos/
+npm run dev      # preview at http://localhost:4321/kairos/starlight/
 npm run build    # writes the finished site to dist/
 npm run check-links   # run after build: fails on any broken link or anchor
 ```
@@ -47,9 +47,9 @@ Astro turns each file in `src/content/docs/` into a page at a matching address:
 
 | File | Address |
 |---|---|
-| `src/content/docs/quickstart.md` | `/kairos/quickstart/` |
-| `src/content/docs/how-to/use-mcp.md` | `/kairos/how-to/use-mcp/` |
-| `src/content/docs/index.mdx` | `/kairos/` (the home page) |
+| `src/content/docs/quickstart.md` | `/kairos/starlight/quickstart/` |
+| `src/content/docs/how-to/use-mcp.md` | `/kairos/starlight/how-to/use-mcp/` |
+| `src/content/docs/index.mdx` | `/kairos/starlight/` (the home page) |
 
 Addresses are lowercase. Astro lowercases file names when it makes addresses, so a file
 called `PORTING.md` becomes `/porting/`. Links and sidebar entries must use the lowercase
@@ -146,11 +146,11 @@ Starlight's own components work the same way.
 
 ## Why the base path matters
 
-The site is served from `/kairos/`, not from the root of its domain. That path is set once,
+The site is served from `/kairos/starlight/`, not from the root of its domain. That path is set once,
 in `astro.config.mjs`:
 
 ```js
-base: '/kairos',
+base: '/kairos/starlight',
 ```
 
 Any link or image that starts with `/` must include it, and the easy way is to read
@@ -195,7 +195,7 @@ npm run build && npm run check-links
 It reads the built HTML in `dist/` and reports:
 - any internal link to a page that doesn't exist
 - any `#section` anchor that isn't on its target page
-- any absolute link outside `/kairos/`
+- any absolute link outside `/kairos/starlight/`
 
 External links, to other websites, aren't checked. The build also fails on some mistakes
 on its own, such as a sidebar slug that doesn't match a page.

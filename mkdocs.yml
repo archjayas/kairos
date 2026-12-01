@@ -86,6 +86,7 @@ nav:
       - Use your real Google Calendar: how-to/use-google-calendar.md
       - Bundle as a Claude Code plugin: how-to/package-as-plugin.md
       - Publish this site: how-to/publish-the-site.md
+      - Build the Starlight site: how-to/build-the-starlight-site.md
   - Help:
       - Troubleshooting and FAQ: troubleshooting.md
       - Change your timezone: how-to/change-timezone.md
