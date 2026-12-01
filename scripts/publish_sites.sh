@@ -49,7 +49,11 @@ git -C "$WORK" add -A
 if git -C "$WORK" diff --cached --quiet; then
   echo "Nothing changed; gh-pages is already up to date."
 else
-  git -C "$WORK" commit --quiet -m "Publish sites from $(git -C "$ROOT" rev-parse --short HEAD)"
+  # The publish commit is made by the bot identity, so it works on CI runners with no
+  # git identity configured.
+  git -C "$WORK" -c user.name="github-actions[bot]" \
+    -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+    commit --quiet -m "Publish sites from $(git -C "$ROOT" rev-parse --short HEAD)"
   git -C "$WORK" push --quiet origin gh-pages-publish:gh-pages
   echo "Published."
 fi
