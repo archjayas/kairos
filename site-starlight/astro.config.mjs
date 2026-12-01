@@ -28,6 +28,7 @@ export default defineConfig({
             'how-to/add-a-tool-field',
             'how-to/use-google-calendar',
             'how-to/package-as-plugin',
+            'how-to/build-with-astro',
             'how-to/publish-the-site',
           ],
         },
