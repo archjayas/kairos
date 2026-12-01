@@ -1,0 +1,37 @@
+[
+  {
+    "id": "first_agent",
+    "name": "First Agent",
+    "about": "For building your first tool-calling agent, seeing the approval gate work, and running your first eval.",
+    "earn": "Run the free eval, then schedule a meeting with the Claude agent (Quickstart steps 2-4).",
+    "image": "/assets/badges/first_agent.svg"
+  },
+  {
+    "id": "evaluator",
+    "name": "Evaluator",
+    "about": "For measuring a real model against the golden set, not just the free baseline.",
+    "earn": "Run the eval on a live model.",
+    "image": "/assets/badges/evaluator.svg"
+  },
+  {
+    "id": "connector",
+    "name": "Connector",
+    "about": "For making your tool reusable by any MCP client, with the approval gate inside the server.",
+    "earn": "Schedule a meeting through the MCP server in Claude Code (Path 2).",
+    "image": "/assets/badges/connector.svg"
+  },
+  {
+    "id": "polyglot",
+    "name": "Polyglot",
+    "about": "For running the same agent on a second LLM API, and seeing how little has to change.",
+    "earn": "Run the agent or the eval on Gemini.",
+    "image": "/assets/badges/polyglot.svg"
+  },
+  {
+    "id": "complete",
+    "name": "Kairos Complete",
+    "about": "For the whole journey: building an agent, measuring it, connecting it over MCP, and porting it.",
+    "earn": "Earn the other four badges.",
+    "image": "/assets/badges/complete.svg"
+  }
+]

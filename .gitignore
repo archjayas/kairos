@@ -26,3 +26,11 @@ site/
 
 # Google OAuth client file, if downloaded and not yet renamed
 client_secret*.json
+
+# Starlight site (site-starlight/)
+site-starlight/node_modules/
+site-starlight/dist/
+site-starlight/.astro/
+
+# Combined site preview (scripts/publish_sites.sh)
+_site-preview/

@@ -217,6 +217,7 @@ shows as plain text.
 | [`mkdocs_hooks.py`](mkdocs_hooks.py) | At build time, turns links to code files into GitHub links, and fills in the badge section (your own badges with `mkdocs serve`) |
 | [`overrides/main.html`](overrides/main.html) | The website's quick-access bar: links to the most-used pages, shown on every page |
 | [`.gitignore`](.gitignore) | Keeps secrets (`.env`, `credentials.json`, `token.json`, Google's `client_secret*.json`) and local files out of git |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to edit the docs, keep the two sites in step, and publish safely |
 | [`LICENSE`](LICENSE) | MIT License |
 
 </details>

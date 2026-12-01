@@ -1,0 +1,40 @@
+# Publishes both documentation sites to GitHub Pages whenever main changes:
+#   https://archjayas.github.io/kairos/            (MkDocs, from docs/)
+#   https://archjayas.github.io/kairos/starlight/  (Starlight, from site-starlight/)
+name: Deploy sites
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-sites
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the publish step needs the gh-pages branch
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: npm
+          cache-dependency-path: site-starlight/package-lock.json
+
+      - name: Install the MkDocs tools
+        run: pip install -r requirements-docs.txt
+
+      - name: Build both sites and publish them
+        run: bash scripts/publish_sites.sh --publish

@@ -1,0 +1,93 @@
+---
+title: Kairos
+description: Build your first AI agent and learn to evaluate it, in plain Python, mainly with Claude.
+template: splash
+hero:
+  title: Kairos
+  tagline: Build your first AI agent and learn to evaluate it, in plain Python, mainly with Claude.
+  image:
+    file: ../../assets/logo.svg
+    alt: Kairos logo
+  actions:
+    - text: New to agents? Start here
+      link: "#start-here"
+      icon: right-arrow
+      variant: primary
+    - text: Built one already? Go further
+      link: "#go-further"
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Badges from '../../components/Badges.astro';
+
+## Start here
+
+<span class="kairos-audience">Beginner</span> You've never built an agent. In about 10
+minutes you'll have one running, and you'll have read your first eval.
+
+<CardGrid>
+  <Card title="Kairos basics" icon="open-book">
+    What Kairos is, how an agent works, and the words you'll see.
+
+    - [Overview](./overview/)
+    - [How an agent works, in six steps](./overview/#how-an-agent-works-in-six-steps)
+    - [Which path should I choose?](./overview/#which-path-should-i-choose)
+    - [Glossary](./glossary/)
+  </Card>
+  <Card title="Build your first agent" icon="rocket">
+    Install, try it free with no API key, then schedule a meeting with Claude.
+
+    - [Quickstart](./quickstart/)
+    - [Run and read the eval (free)](./how-to/run-the-eval/)
+    - [See the eval dashboard](./eval-dashboard/)
+    - [Track your progress and badges](./progress/)
+    - [Read the agent's code](https://github.com/archjayas/kairos/blob/main/claude_agent.py)
+  </Card>
+</CardGrid>
+
+## Go further
+
+<span class="kairos-audience kairos-audience--advanced">Advanced</span> You've run the
+agent. Now measure it properly, and extend it.
+
+<CardGrid>
+  <Card title="Write and improve evals" icon="pencil">
+    Test cases of your own, model comparisons, and catching made-up answers.
+
+    - [Write your own eval cases](./how-to/add-eval-cases/)
+    - [Compare models](./how-to/switch-models/)
+    - [What the eval measures, and misses](./how-to/run-the-eval/#what-the-eval-doesnt-measure)
+  </Card>
+  <Card title="Extend Kairos" icon="puzzle">
+    Plug the tool into other apps, other LLMs, and a real calendar.
+
+    - [Use it over MCP in Claude Code](./how-to/use-mcp/)
+    - [Claude and Gemini side by side](./porting/)
+    - [Add a field to the tool](./how-to/add-a-tool-field/)
+    - [Bundle Kairos as a Claude Code plugin](./how-to/package-as-plugin/)
+    - [Use your real Google Calendar](./how-to/use-google-calendar/)
+  </Card>
+</CardGrid>
+
+## Your badges
+
+<Badges />
+
+## Help and updates
+
+<CardGrid>
+  <Card title="Troubleshooting" icon="warning">
+    Fixes for common errors, and what slowed me down.
+
+    - [Troubleshooting and FAQ](./troubleshooting/)
+    - [Change your timezone](./how-to/change-timezone/)
+    - [Friction logs](./friction_log_claude/): [Claude](./friction_log_claude/), [Claude docs](./friction_log_claude_docs/), [Gemini](./friction_log_gemini/), [MCP](./friction_log_mcp/)
+  </Card>
+  <Card title="Release notes" icon="document">
+    What's in Kairos now, and what's changed.
+
+    - [Release notes](./release-notes/)
+    - [Publish this site](./how-to/publish-the-site/)
+  </Card>
+</CardGrid>

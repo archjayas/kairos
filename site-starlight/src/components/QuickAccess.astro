@@ -1,0 +1,16 @@
+---
+// Replaces Starlight's Banner: a quick-access bar shown at the top of every page.
+// BASE_URL has no trailing slash ('/kairos'); add one before joining paths.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const links = [
+  ['Overview', 'overview/'],
+  ['Quickstart', 'quickstart/'],
+  ['Free eval', 'how-to/run-the-eval/'],
+  ['Eval dashboard', 'eval-dashboard/'],
+  ['Troubleshooting', 'troubleshooting/'],
+];
+---
+<nav class="kairos-quick" aria-label="Quick access">
+  <span class="kairos-quick__label">Quick access:</span>
+  {links.map(([label, path]) => <a href={base + path}>{label}</a>)}
+</nav>
