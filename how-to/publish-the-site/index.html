@@ -14,7 +14,7 @@
         <link rel="prev" href="../package-as-plugin/">
       
       
-        <link rel="next" href="../../troubleshooting/">
+        <link rel="next" href="../build-the-starlight-site/">
       
       
         
@@ -1105,10 +1105,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-install-the-site-tools" class="md-nav__link">
+  <a href="#how-publishing-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Install the site tools
+        How publishing works
       
     </span>
   </a>
@@ -1116,63 +1116,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-set-your-repo-url" class="md-nav__link">
+  <a href="#preview-this-site-locally" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Set your repo URL
+        Preview this site locally
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-preview-it-locally" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Preview it locally
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-publish" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Publish
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Publish">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#github-pages-one-command" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GitHub Pages (one command)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#any-other-host" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Any other host
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1224,6 +1174,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-the-starlight-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the Starlight site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1632,10 +1610,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-install-the-site-tools" class="md-nav__link">
+  <a href="#how-publishing-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Install the site tools
+        How publishing works
       
     </span>
   </a>
@@ -1643,63 +1621,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-set-your-repo-url" class="md-nav__link">
+  <a href="#preview-this-site-locally" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Set your repo URL
+        Preview this site locally
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-preview-it-locally" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Preview it locally
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-publish" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Publish
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="4. Publish">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#github-pages-one-command" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        GitHub Pages (one command)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#any-other-host" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Any other host
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1816,58 +1744,48 @@
 
 
 <h1 id="publish-the-site">Publish the site<a class="headerlink" href="#publish-the-site" title="Permanent link">&para;</a></h1>
-<p>The Kairos website, with its home page of cards, search, and dark mode, is built from
-the Markdown files in <code>docs/</code> with <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a>.
-The result is a folder of plain HTML that you can host anywhere.</p>
-<h2 id="1-install-the-site-tools">1. Install the site tools<a class="headerlink" href="#1-install-the-site-tools" title="Permanent link">&para;</a></h2>
-<p>These are separate from the agent's packages. With your virtual environment active:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt
-</code></pre></div>
-<h2 id="2-set-your-repo-url">2. Set your repo URL<a class="headerlink" href="#2-set-your-repo-url" title="Permanent link">&para;</a></h2>
-<p>In <code>mkdocs.yml</code>, change <code>repo_url</code> to your repository:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">repo_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/your-username/kairos</span>
-</code></pre></div>
-<p>Every link to a code file on the site is built from this one line.
-(The docs link to code with relative paths like <code>../claude_agent.py</code>, which work on
-GitHub. <code>mkdocs_hooks.py</code> turns them into GitHub links when the site is built.)</p>
-<h2 id="3-preview-it-locally">3. Preview it locally<a class="headerlink" href="#3-preview-it-locally" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>serve
-</code></pre></div>
-<p>Open <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>. The page reloads as you edit any
-file in <code>docs/</code>.</p>
-<h2 id="4-publish">4. Publish<a class="headerlink" href="#4-publish" title="Permanent link">&para;</a></h2>
-<h3 id="github-pages-one-command">GitHub Pages (one command)<a class="headerlink" href="#github-pages-one-command" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>gh-deploy
-</code></pre></div>
-<p>This builds the site and pushes it to a <code>gh-pages</code> branch. In your repository on
-GitHub, go to <strong>Settings → Pages</strong> and set the source to the <code>gh-pages</code> branch. The
-site appears at <code>https://your-username.github.io/kairos/</code>.</p>
-<h3 id="any-other-host">Any other host<a class="headerlink" href="#any-other-host" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
-</code></pre></div>
-<p>This writes the whole site to a <code>site/</code> folder. Upload that folder to any static
-host, such as Netlify, Vercel, Cloudflare Pages, or a plain web server. On hosts that
-build for you, use:</p>
+<p>Kairos has two documentation sites, and both are published together:</p>
 <table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Value</th>
+<th>Site</th>
+<th>Address</th>
+<th>Built from</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Build command</td>
-<td><code>pip install -r requirements-docs.txt &amp;&amp; mkdocs build --strict</code></td>
+<td>MkDocs (this site)</td>
+<td>https://archjayas.github.io/kairos/</td>
+<td><code>docs/</code> and <code>mkdocs.yml</code></td>
 </tr>
 <tr>
-<td>Output folder</td>
-<td><code>site</code></td>
+<td>Starlight</td>
+<td>https://archjayas.github.io/kairos/starlight/</td>
+<td><code>site-starlight/</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>--strict</code> stops the build on any broken link or missing page, so a broken site never
-gets published. <code>site/</code> is git-ignored; it's rebuilt every time.</p>
+<p>The <a href="../build-the-starlight-site/">Starlight site</a> is the same content built with Astro and
+Starlight, plus a guide to how it's made.</p>
+<h2 id="how-publishing-works">How publishing works<a class="headerlink" href="#how-publishing-works" title="Permanent link">&para;</a></h2>
+<p>Publishing is automatic. When a change is merged into <code>main</code>, the workflow
+<code>.github/workflows/deploy-sites.yml</code>:</p>
+<ol>
+<li>checks that the Starlight pages match <code>docs/</code> (see <a href="../build-the-starlight-site/">Build the Starlight site</a>),</li>
+<li>builds this MkDocs site with <code>mkdocs build --strict</code>,</li>
+<li>builds the Starlight site at its <code>/kairos/starlight/</code> address,</li>
+<li>combines both into one folder and publishes it to the <code>gh-pages</code> branch.</li>
+</ol>
+<p>You don't need to run anything yourself. To build the same output locally, without
+publishing, run <code>bash scripts/publish_sites.sh</code>.</p>
+<p><strong>Don't run <code>mkdocs gh-deploy</code>.</strong> It replaces the whole <code>gh-pages</code> branch with the MkDocs
+site alone, which would remove the Starlight site until the next workflow run.</p>
+<h2 id="preview-this-site-locally">Preview this site locally<a class="headerlink" href="#preview-this-site-locally" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt
+mkdocs<span class="w"> </span>serve
+</code></pre></div>
+<p>Then open http://127.0.0.1:8000.</p>
 <h2 id="how-the-site-is-organized">How the site is organized<a class="headerlink" href="#how-the-site-is-organized" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2098,7 +2016,7 @@ gets published. <code>site/</code> is git-ignored; it's rebuilt every time.</p>
 <td></td>
 </tr>
 <tr>
-<td></svg><span class="kairos-badge-name">Kairos Complete</span><span class="kairos-tip" role="tooltip"><strong>Kairos Complete</strong><span class="kairos-tip-status">Earn it as you go</span><span>For the whole journey: building an agent, measuring it, connecting it over MCP, and porting it.</span><span class="kairos-tip-how">How: Earn the other four badges.</span></span></li></ul><p class="kairos-badges-more"><a href="progress/">How badges work</a></p></div><code>marker. With</code>mkdocs serve<code>, it shows your own badges; with</code>mkdocs build<code>or</code>gh-deploy`, all five as a preview, so personal progress is never published</td>
+<td></svg><span class="kairos-badge-name">Kairos Complete</span><span class="kairos-tip" role="tooltip"><strong>Kairos Complete</strong><span class="kairos-tip-status">Earn it as you go</span><span>For the whole journey: building an agent, measuring it, connecting it over MCP, and porting it.</span><span class="kairos-tip-how">How: Earn the other four badges.</span></span></li></ul><p class="kairos-badges-more"><a href="progress/">How badges work</a></p></div><code>marker. With</code>mkdocs serve`, it shows your own badges; in the published site, all five as a preview, so personal progress is never published</td>
 <td></td>
 </tr>
 </tbody>
@@ -2107,23 +2025,20 @@ gets published. <code>site/</code> is git-ignored; it's rebuilt every time.</p>
 <ol>
 <li>Create the Markdown file in <code>docs/</code> (or <code>docs/how-to/</code>).</li>
 <li>Add it under the right tab in <code>nav:</code> in <code>mkdocs.yml</code>, so it appears in the menu.</li>
-<li>To show it on the home page, add a link to the right card in <code>docs/index.md</code>. The
-   cards are grouped by audience: <em>Start here</em> (beginner), <em>Go further</em> (advanced),
-   and <em>Help and updates</em>. Keep each card to a handful of links; if one grows past
-   five or six, it's probably two cards.</li>
-<li>Add a line to <a href="../../release-notes/">Release notes</a>.</li>
+<li>To show it on the home page, add a link to the right card in <code>docs/index.md</code>.</li>
+<li>If it should appear in the Starlight site too, it's picked up automatically by the
+   sync script. Run <code>python3 site-starlight/scripts/sync_from_docs.py</code> and commit the result.</li>
+<li>Add a line to the <a href="../../release-notes/">release notes</a>.</li>
 </ol>
-<p>Card icons come from the <a href="https://pictogrammers.com/library/mdi/">Material Design icon set</a>.
-Use the icon's name as <code>:material-icon-name:</code>.</p>
 <h2 id="a-note-on-the-site-tools-future">A note on the site tool's future<a class="headerlink" href="#a-note-on-the-site-tools-future" title="Permanent link">&para;</a></h2>
 <p>Material for MkDocs reaches end of life on May 5, 2027, and prints a notice saying so
-when you build. Its maintained successor, <a href="https://zensical.org">Zensical</a>, is from the
-same team and reads the same <code>mkdocs.yml</code>, so the site can move over without
-rewriting any pages. To hide the notice, set <code>NO_MKDOCS_2_WARNING=1</code>.</p>
+when you build. Its maintained successor, <a href="https://zensical.org">Zensical</a>, reads the same
+<code>mkdocs.yml</code>, so the MkDocs site can move over without rewriting any pages. To hide the
+notice, set <code>NO_MKDOCS_2_WARNING=1</code>.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
+<li><a href="../build-the-starlight-site/">Build the Starlight site</a></li>
 <li><a href="../../release-notes/">Release notes</a></li>
-<li><a href="../../overview/">Overview</a></li>
 </ul>
 
 
@@ -2177,13 +2092,13 @@ rewriting any pages. To hide the notice, set <code>NO_MKDOCS_2_WARNING=1</code>.
         
         
           
-          <a href="../../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting and FAQ">
+          <a href="../build-the-starlight-site/" class="md-footer__link md-footer__link--next" aria-label="Next: Build the Starlight site">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Troubleshooting and FAQ
+                Build the Starlight site
               </div>
             </div>
             <div class="md-footer__button md-icon">
